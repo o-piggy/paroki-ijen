@@ -123,7 +123,6 @@ function renderList() {
       ${p.content ? `<p class="excerpt">${esc(p.content)}</p>` : ''}
       ${shown.length ? `<div class="thumbs">${shown.map((a) => `<img loading="lazy" src="${esc(a.url)}" alt="${esc(a.name)}">`).join('')}${imgs.length > 4 ? `<div class="thumb-more">+${imgs.length - 4}</div>` : ''}</div>` : ''}
       <div class="post-foot">
-        <div class="progress-inline"><span>${p.progress}%</span><div class="bar"><div class="bar-fill" style="width:${p.progress}%"></div></div></div>
         <span>💬 ${p.commentCount || 0} komentar</span>
         ${others > 0 ? `<span>📎 ${others} file</span>` : ''}
       </div>
@@ -161,7 +160,6 @@ function renderDetail(p) {
       <button class="icon-btn" data-close aria-label="Tutup">✕</button>
     </div>
     <h2 style="margin:0;font-family:'Playfair Display',serif">${esc(p.title)}</h2>
-    <div class="progress-inline"><span>Progres ${p.progress}%</span><div class="bar"><div class="bar-fill" style="width:${p.progress}%"></div></div></div>
     ${p.content ? `<p class="detail-content">${linkify(p.content)}</p>` : ''}
     ${imgs.length ? `<p class="section-title">Foto (${imgs.length})</p><div class="gallery">${imgs.map((a, i) => `<img loading="lazy" src="${esc(a.url)}" alt="${esc(a.name)}" data-i="${i}">`).join('')}</div>` : ''}
     ${vids.map((a) => `<video controls preload="metadata" src="${esc(a.url)}"></video>`).join('')}
@@ -272,12 +270,11 @@ async function submitPost(e) {
       headers: { 'x-post-password': password },
       body: JSON.stringify({
         title: f.title.value, author: f.author.value, content: f.content.value,
-        category: f.category.value, status: f.status.value, progress: f.progress.value, attachments,
+        category: f.category.value, status: f.status.value, attachments,
       }),
     });
     f.reset();
     f.author.value = localStorage.getItem('authorName') || '';
-    $('#progress-val').textContent = f.progress.value + '%';
     state.queue = []; renderQueue();
     $('#dlg-new').close();
     toast('Update berhasil dipublikasikan 🎉');
@@ -316,7 +313,6 @@ function updateAdminLabel() {
 // ---------- Events ----------
 $('#btn-new').onclick = () => $('#dlg-new').showModal();
 $('#form-new').onsubmit = submitPost;
-$('#progress-range').oninput = (e) => ($('#progress-val').textContent = e.target.value + '%');
 $('#btn-pick').onclick = () => $('#file-input').click();
 $('#file-input').onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
 $('#file-queue').onclick = (e) => {
