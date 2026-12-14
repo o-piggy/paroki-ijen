@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forum Progres Website Paroki Ijen Malang</title>
+  <meta name="description" content="Papan progres pembuatan website Paroki Katedral Ijen Malang: update, foto, dan file dari tim." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23233a6b'/><path d='M14 6h4v6h6v4h-6v10h-4V16H8v-4h6z' fill='%23e8c36a'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✚</div>
+        <div>
+          <p class="eyebrow">Paroki Hati Kudus Yesus · Katedral Ijen Malang</p>
+          <h1>Forum Progres Website</h1>
+          <p class="sub">Tempat tim berbagi update, foto, dan file selama pembuatan website paroki.</p>
+        </div>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat"><span id="stat-posts">–</span><small>Update</small></div>
+        <div class="stat"><span id="stat-files">–</span><small>Lampiran</small></div>
+        <div class="stat stat-progress">
+          <span id="stat-progress">–</span><small>Progres terakhir</small>
+          <div class="bar"><div class="bar-fill" id="stat-bar"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="sidebar">
+      <button class="btn btn-primary btn-block" id="btn-new">+ Tulis Update Baru</button>
+      <div class="card">
+        <label class="label" for="search">Cari</label>
+        <input id="search" type="search" placeholder="Judul, isi, atau nama…" />
+      </div>
+      <div class="card">
+        <p class="label">Kategori</p>
+        <div class="chips" id="filter-category"></div>
+      </div>
+      <div class="card">
+        <p class="label">Status</p>
+        <div class="chips" id="filter-status"></div>
+      </div>
+      <div class="card">
+        <p class="label">Galeri foto</p>
+        <div class="mini-gallery" id="mini-gallery"><p class="muted small">Belum ada foto.</p></div>
+      </div>
+    </aside>
+
+    <section class="feed">
+      <div id="setup-warning" class="notice" hidden>
+        Penyimpanan belum aktif. Hubungkan <b>Vercel Blob</b> ke project ini (lihat README), lalu deploy ulang.
+      </div>
+      <div id="post-list" class="post-list">
+        <div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> Tim Website Paroki Ijen Malang</span>
+    <button class="link" id="btn-admin">Mode admin</button>
+  </footer>
+
+  <!-- Dialog: postingan baru -->
+  <dialog id="dlg-new" class="dialog">
+    <form id="form-new" method="dialog">
+      <div class="dialog-head">
+        <h2>Update Progres Baru</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Tutup">✕</button>
+      </div>
+      <div class="grid-2">
+        <label>Nama Anda<input name="author" required maxlength="60" placeholder="mis. Andreas" /></label>
+        <label>Kategori<select name="category" id="sel-category"></select></label>
+      </div>
+      <label>Judul<input name="title" required maxlength="150" placeholder="mis. Desain halaman Jadwal Misa selesai" /></label>
+      <label>Isi / catatan<textarea name="content" rows="6" maxlength="10000" placeholder="Apa yang sudah dikerjakan, kendala, langkah berikutnya…"></textarea></label>
+      <div class="grid-2">
+        <label>Status<select name="status" id="sel-status"></select></label>
+        <label>Progres keseluruhan: <b id="progress-val">50%</b>
+          <input type="range" name="progress" min="0" max="100" step="5" value="50" id="progress-range" />
+        </label>
+      </div>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file-input" multiple hidden />
+        <p><b>Tarik & lepas</b> foto atau file ke sini, atau <button type="button" class="link" id="btn-pick">pilih file</button></p>
+        <p class="muted small">Maks. 50 MB per file · maks. 20 file</p>
+      </div>
+      <ul class="file-queue" id="file-queue"></ul>
+      <label id="post-password-wrap" hidden>Kode posting<input type="password" name="password" autocomplete="off" placeholder="Minta ke koordinator tim" /></label>
+      <p class="form-error" id="form-error"></p>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit">Publikasikan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: detail postingan -->
+  <dialog id="dlg-post" class="dialog dialog-wide">
+    <div id="post-detail"></div>
+  </dialog>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="icon-btn lb-close" aria-label="Tutup">✕</button>
+    <button class="icon-btn lb-prev" aria-label="Sebelumnya">‹</button>
+    <img alt="" id="lb-img" />
+    <button class="icon-btn lb-next" aria-label="Berikutnya">›</button>
+    <a class="lb-download" id="lb-download" target="_blank" rel="noopener">Buka ukuran asli ↗</a>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

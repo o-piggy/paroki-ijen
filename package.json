@@ -1,0 +1,16 @@
+{
+  "name": "paroki-ijen-forum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Forum progres pembuatan website Paroki Ijen Malang",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
