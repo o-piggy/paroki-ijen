@@ -1,6 +1,6 @@
 # Forum Progres Website Paroki Ijen Malang
 
-Papan/forum sederhana untuk tim yang membuat website Paroki Hati Kudus Yesus (Katedral Ijen) Malang.
+Papan/forum sederhana untuk tim yang membuat website Paroki Santa Perawan Maria dari Gunung Karmel (Katedral Ijen) Malang.
 Setiap anggota bisa memposting update progres, mengupload **foto** dan **file** (PDF, dokumen, zip, desain, video — maks. 50 MB per file), dan saling berkomentar. Bisa diakses siapa saja lewat link Vercel.
 
 ## Fitur
