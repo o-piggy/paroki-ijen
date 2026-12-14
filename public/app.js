@@ -71,17 +71,13 @@ async function loadPosts() {
   }
   renderStats();
   renderList();
-  renderMiniGallery();
 }
 
 // ---------- Render ----------
 function renderStats() {
   const files = state.posts.reduce((n, p) => n + (p.attachments?.length || 0), 0);
-  const latest = state.posts[0];
   $('#stat-posts').textContent = state.posts.length;
   $('#stat-files').textContent = files;
-  $('#stat-progress').textContent = latest ? latest.progress + '%' : '0%';
-  $('#stat-bar').style.width = (latest ? latest.progress : 0) + '%';
 }
 
 function renderFilters() {
@@ -133,17 +129,6 @@ function renderList() {
       </div>
     </article>`;
   }).join('');
-}
-
-function renderMiniGallery() {
-  const imgs = state.posts.flatMap((p) => (p.attachments || []).filter(isImage).map((a) => ({ ...a, postId: p.id })));
-  if (!imgs.length) return;
-  const shown = imgs.slice(0, 9);
-  $('#mini-gallery').innerHTML = shown.map((a, i) => `<img loading="lazy" src="${esc(a.url)}" alt="${esc(a.name)}" data-i="${i}">`).join('');
-  $('#mini-gallery').onclick = (e) => {
-    const img = e.target.closest('img'); if (!img) return;
-    openLightbox(shown, Number(img.dataset.i));
-  };
 }
 
 // ---------- Detail ----------
