@@ -23,7 +23,7 @@ api/
   config.js     GET  /api/config
   posts.js      GET  /api/posts, GET /api/posts?id=, POST /api/posts, DELETE /api/posts?id=
   comments.js   POST /api/comments, DELETE /api/comments?postId=&id=
-  upload.js     POST /api/upload  (token upload langsung browser → Vercel Blob)
+  upload.js     POST /api/upload  (URL upload presigned: browser → Vercel Blob langsung)
 lib/
   store.js      baca/tulis data di Vercel Blob
   http.js       helper & validasi
@@ -45,7 +45,7 @@ public/
    Framework Preset: **Other**. Tidak perlu build command. Klik **Deploy**.
 
 3. **Buat Blob Store**: di dashboard project → tab **Storage** → **Create** → **Blob** →
-   pilih akses **Public** → hubungkan ke project. Vercel otomatis menambahkan env `BLOB_READ_WRITE_TOKEN`.
+   pilih akses **Public** → hubungkan ke project. Vercel otomatis menambahkan env `BLOB_STORE_ID` (OIDC) atau `BLOB_READ_WRITE_TOKEN` — keduanya didukung.
 
 4. **Environment Variables** (Settings → Environment Variables):
    | Nama | Wajib | Keterangan |

@@ -1,5 +1,5 @@
 // Forum Progres Website Paroki Ijen Malang — vanilla JS, tanpa build step.
-import { upload } from 'https://esm.sh/@vercel/blob@2.9.0/client';
+import { uploadPresigned } from 'https://esm.sh/@vercel/blob@2.9.0/client';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const state = {
@@ -270,12 +270,13 @@ async function submitPost(e) {
     for (let i = 0; i < state.queue.length; i++) {
       const q = state.queue[i];
       btn.textContent = `Mengupload ${i + 1}/${state.queue.length}…`;
-      const safeName = q.file.name.replace(/[^\w.\-]+/g, '_');
-      const blob = await upload(`uploads/${safeName}`, q.file, {
+      const safeName = q.file.name.replace(/[^\w.\-]+/g, '_').slice(-120) || 'file';
+      const unique = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      const blob = await uploadPresigned(`uploads/${unique}-${safeName}`, q.file, {
         access: 'public',
         handleUploadUrl: '/api/upload',
         clientPayload: JSON.stringify({ password }),
-        multipart: q.file.size > 8 * 1024 * 1024,
+        contentType: q.file.type || undefined,
         onUploadProgress: ({ percentage }) => { q.pct = Math.round(percentage); renderQueue(); },
       });
       attachments.push({ url: blob.url, name: q.file.name, contentType: q.file.type || blob.contentType, size: q.file.size });
