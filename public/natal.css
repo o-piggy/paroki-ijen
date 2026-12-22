@@ -1,0 +1,113 @@
+/* Tema Natal — aktif bila <html class="theme-natal">. Elemen Natal disembunyikan di tema biasa. */
+.garland, #snow, .village, .greeting { display: none; }
+
+.theme-natal {
+  --pine: #163f30;
+  --pine-2: #1c4a39;
+  --night: #0f1a1b;
+  --night-2: #16231f;
+  --coral: #d9544d;
+  --coral-2: #e8665f;
+  --gold: #e3b765;
+  --gold-d: #c4974a;
+  --bg: var(--night);
+  --card: var(--night-2);
+  --text: #eef0ea;
+  --muted: #9fb0a6;
+  --line: rgba(255, 255, 255, .09);
+  --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+.theme-natal body { background: var(--night); }
+
+/* ---------- Hero ---------- */
+.theme-natal .hero {
+  position: relative; overflow: hidden; text-align: center;
+  padding: 118px 0 88px;
+  background: radial-gradient(ellipse at 50% 35%, var(--pine-2), var(--pine) 70%);
+}
+.theme-natal .garland {
+  display: block; position: absolute; inset: 0 0 auto; height: 150px; pointer-events: none;
+  background: url('/natal/garland.jpg') top center / 1200px auto repeat-x;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+          mask-image: linear-gradient(#000 55%, transparent);
+}
+.theme-natal #snow { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.theme-natal .hero-inner { position: relative; z-index: 3; flex-direction: column; align-items: center; gap: 18px; }
+.theme-natal .brand { flex-direction: column; gap: 12px; }
+.theme-natal .greeting {
+  display: block; margin: 0 0 6px; font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic; color: var(--gold); font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.2;
+}
+.theme-natal .eyebrow { color: rgba(255, 255, 255, .7); font-weight: 500; }
+.theme-natal h1 {
+  margin: 10px auto 8px; padding: 12px 28px; display: inline-block;
+  border-top: 1px solid rgba(227, 183, 101, .5); border-bottom: 1px solid rgba(227, 183, 101, .5);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+.theme-natal .logo { box-shadow: 0 0 0 3px var(--gold), 0 10px 30px rgba(0, 0, 0, .45); }
+.theme-natal .stat { background: rgba(0, 0, 0, .18); border-color: rgba(227, 183, 101, .25); text-align: center; }
+.theme-natal .stat span { color: var(--gold); }
+/* Diorama desa di footer */
+.theme-natal .site-footer {
+  position: relative; overflow: hidden; margin-top: 24px; padding-top: 24px;
+  background: linear-gradient(var(--night), var(--pine) 45%, var(--pine-2));
+}
+.theme-natal .site-footer .footer { position: relative; z-index: 2; padding-top: 0; color: rgba(255, 255, 255, .75); }
+.theme-natal .village {
+  display: block; position: relative; z-index: 1;
+  width: min(820px, 100%); height: auto; margin: 0 auto -4%;
+  -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 62%, transparent 76%);
+          mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 62%, transparent 76%);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-8px); } }
+/* Tepi salju menetes di bawah hero */
+.theme-natal .hero::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; z-index: 3;
+  background:
+    radial-gradient(circle at 30px 12px, #f4f1ea 15px, transparent 16px) 0 0 / 60px 40px repeat-x,
+    radial-gradient(circle at 15px 12px, #f4f1ea 9px, transparent 10px) 30px 0 / 60px 40px repeat-x,
+    linear-gradient(#f4f1ea 0 12px, var(--night) 12px);
+}
+
+/* ---------- Konten gelap ---------- */
+.theme-natal .layout { padding-top: 36px; }
+.theme-natal .card, .theme-natal .post, .theme-natal .empty { background: var(--card); border-color: var(--line); }
+.theme-natal .post:hover { border-color: var(--gold); }
+.theme-natal .excerpt { color: #c9d2cc; }
+.theme-natal .label, .theme-natal .section-title { color: var(--gold); }
+.theme-natal input, .theme-natal select, .theme-natal textarea {
+  background: rgba(255, 255, 255, .04) !important; border-color: var(--line) !important; color: var(--text);
+}
+.theme-natal select option { background: var(--night-2); }
+.theme-natal .chip { background: transparent; border-color: var(--line); color: var(--text); }
+.theme-natal .chip.active { background: var(--coral); border-color: var(--coral); color: #fff; }
+.theme-natal .tag { background: rgba(255, 255, 255, .07); color: var(--text); }
+.theme-natal .btn { background: transparent; border-color: var(--line); color: var(--text); }
+.theme-natal .btn-primary { background: var(--coral); border-color: var(--coral); color: #fff; border-radius: 12px; }
+.theme-natal .btn-primary:hover { background: var(--coral-2); }
+.theme-natal .btn-danger { color: #ff8a80; border-color: rgba(255, 138, 128, .35); }
+.theme-natal .link { color: var(--gold); }
+.theme-natal .icon-btn:hover { background: rgba(255, 255, 255, .08); }
+.theme-natal .notice { background: rgba(227, 183, 101, .1); }
+
+.theme-natal .dialog { background: var(--night-2); color: var(--text); }
+.theme-natal .dropzone { background: rgba(255, 255, 255, .03); border-color: var(--line); }
+.theme-natal .dropzone.over { background: rgba(227, 183, 101, .1); border-color: var(--gold); }
+.theme-natal .file-queue li, .theme-natal .files a { border-color: var(--line); }
+.theme-natal .file-icon, .theme-natal .thumb-more { background: rgba(255, 255, 255, .07); color: var(--muted); }
+.theme-natal .comment-body { background: rgba(255, 255, 255, .05); }
+.theme-natal .thumbs img, .theme-natal .gallery img { border-color: var(--line); }
+.theme-natal .skeleton { background: linear-gradient(90deg, #17241f, #1e2f29, #17241f); background-size: 200% 100%; }
+.theme-natal .toast { background: var(--coral); }
+
+@media (max-width: 560px) {
+  .theme-natal .hero { padding: 92px 0 72px; }
+  .theme-natal .garland { height: 110px; background-size: 800px auto; }
+  .theme-natal .village { width: 130%; margin-left: -15%; }
+  .theme-natal .site-footer .footer { flex-direction: column; align-items: center; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-natal .village { animation: none; }
+}

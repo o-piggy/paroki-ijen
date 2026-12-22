@@ -60,8 +60,8 @@ h1 { font-family: 'Playfair Display', Georgia, serif; margin: 2px 0 4px; font-si
 .bar-fill { height: 100%; width: 0; background: var(--gold); border-radius: 99px; transition: width .6s; }
 
 /* ---------- Layout ---------- */
-.layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; padding: 24px 0 40px; }
-@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .sidebar { order: 0; } }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; padding: 24px 0 40px; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } .sidebar { order: 0; } }
 .sidebar { display: flex; flex-direction: column; gap: 14px; align-self: start; position: sticky; top: 16px; }
 @media (max-width: 860px) { .sidebar { position: static; } }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
@@ -106,8 +106,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
 }
 .meta { font-size: .85rem; color: var(--muted); }
 .meta b { color: var(--text); }
-.post h3 { margin: 10px 0 6px; font-size: 1.15rem; }
-.excerpt { margin: 0; color: #3b4252; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.post h3 { margin: 10px 0 6px; font-size: 1.15rem; overflow-wrap: anywhere; }
+.excerpt { margin: 0; color: #3b4252; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 .tag { font-size: .75rem; padding: 3px 9px; border-radius: 99px; background: #f1ede2; font-weight: 600; }
 .status { color: #fff; }
@@ -151,7 +151,7 @@ input[type=range] { accent-color: var(--gold-d); }
 .form-error { color: var(--danger); margin: 0; min-height: 1.2em; font-size: .9rem; }
 
 /* Detail */
-.detail-content { white-space: pre-line; margin: 0; }
+.detail-content { white-space: pre-line; margin: 0; overflow-wrap: anywhere; }
 .detail-content a { color: var(--navy-2); word-break: break-all; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 .gallery img { aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; cursor: zoom-in; border: 1px solid var(--line); }

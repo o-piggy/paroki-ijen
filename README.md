@@ -59,12 +59,14 @@ Setiap `git push` ke `main` akan otomatis di-deploy ulang oleh Vercel.
 
 ## Menjalankan secara lokal
 ```bash
-npm install
-npm i -g vercel
-vercel link          # hubungkan ke project Vercel
-vercel env pull      # ambil BLOB_READ_WRITE_TOKEN dll.
-vercel dev           # buka http://localhost:3000
+npm run dev          # http://localhost:3000
 ```
+Server lokal ([dev-server.js](dev-server.js)) menyajikan `public/` dan meneruskan `/api/*` ke situs live, jadi tidak perlu login Vercel. **Posting/komentar dari lokal masuk ke data asli.**
+
+Alternatif dengan Vercel CLI (fungsi API dijalankan lokal): `vercel link && vercel env pull && npm run dev:vercel`.
+
+## Tema Natal
+Aktif secara default; bisa diganti lewat tombol **Tema** di footer (tersimpan di browser). File: `public/natal.css`, `public/natal.js`, aset 3D di `public/natal/` (dibuat dengan model Google Nano Banana).
 
 ## Catatan
 - Batas paket gratis (Hobby) Vercel Blob: kuota penyimpanan & transfer terbatas — cek dashboard Storage bila banyak upload video besar.
